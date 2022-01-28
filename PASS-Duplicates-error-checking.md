@@ -38,5 +38,18 @@ Unable to write /tmp/container-1771511926.n3: context deadline exceeded (Client.
 
 This likely refers to HTTP timeout(s) when retrieving results from Fedora. Increasing the timeout to 1 hour (HTTP_TIMEOUT_MS=3600000) seemed to be enough to get past these errors. As a reminder, you can set environment variables at the time you invoke the tool like:
 
-```
+``` bash
 HTTP_TIMEOUT_MS=3600000 ./dupe-checker -starturi <fcrepo_url> -indexuri <es_url>
+```
+
+
+
+After the tool runs, its results will be stored in a sqlite database, optionally specified by the `-dsn` property. I found that the tool accidentally matched relative and absolute URLs as duplicates, marking one per entity in Fedora. We can filter these out in the DB by filtering out those rows where the `source` column value is found within the `target` value. Open the SQLite3 shell
+
+
+``` bash
+SELECT target FROM dupes WHERE target NOT LIKE '%' || source;
+SELECT target FROM dupes WHERE target NOT LIKE '%' || source AND passType = 'Grant';
+```
+
+The top statement will retrieve all rows, where the bottom row will retrieve only rows for Grants. Substitute Grant for any other PASS data type (User, Funder, Submission, etc)
