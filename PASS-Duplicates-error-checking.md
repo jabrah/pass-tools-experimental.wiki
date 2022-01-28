@@ -1,6 +1,6 @@
 We encountered an issue where the user service was returning error code 500s when trying to load into the PASS web application. Digging into the logs, we discovered that the user service was reporting errors of duplicate user objects. Now we need to investigate Fedora for duplicates then force a re-index of elastic search, once the duplicates are resolved.
 
-We will try using this tool that Elliot made: https://github.com/emetsger/dupe-checker
+We will try using this tool that Elliot made: https://github.com/OA-PASS/dupe-checker
 
 To build, you'll need Golang installed locally. Just run `go build` and you should be good to use the tool.
 
